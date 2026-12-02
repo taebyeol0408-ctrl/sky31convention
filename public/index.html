@@ -20,10 +20,12 @@
                         sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
                     },
                     colors: {
+                        blue: {50:'#f7f3ed',200:'#dfcfb9',300:'#d5bc98',400:'#b89a70',500:'#a08057',600:'#795238',700:'#68452f',800:'#503524',950:'#33231c'},
+                        slate: {50:'#f7f3ed',100:'#eee7dd',200:'#e1d5c5',400:'#8b7969',500:'#756555',600:'#685445',700:'#594335',800:'#463126',900:'#33231c'},
                         navy: {
-                            800: '#1E293B',
-                            900: '#0F172A',
-                            950: '#020617',
+                            800: '#795238',
+                            900: '#33231c',
+                            950: '#241710',
                         }
                     }
                 }
@@ -33,8 +35,8 @@
     <style>
         /* 커스텀 스크롤바 및 미세 유틸리티 */
         body {
-            background-color: #F8FAFC;
-            color: #0F172A;
+            background-color: #f7f3ed;
+            color: #33231c;
             -webkit-font-smoothing: antialiased;
         }
         .no-scrollbar::-webkit-scrollbar {
@@ -51,6 +53,20 @@
         .animate-pulse-dot {
             animation: pulse-dot 2s infinite ease-in-out;
         }
+    
+        body { background: #f7f3ed; color: #33231c; }
+        header { border-bottom: 2px solid #b89a70 !important; }
+        header a span.font-extrabold { letter-spacing: .09em; }
+        section.bg-navy-900 { background: linear-gradient(115deg,#33231c,#533829) !important; border-bottom: 2px solid #b89a70 !important; }
+        #focus button { border: 1px solid #b89a7070; background: #795238; color: #fffaf2; line-height: 1.55; }
+        #focus button:hover { background: #65432f; }
+        article { border-left: 3px solid #b89a70 !important; box-shadow: 0 3px 14px #33231c09; }
+        article:hover { box-shadow: 0 7px 24px #33231c14; }
+        article h3 { line-height: 1.55; }
+        aside > div { box-shadow: 0 3px 14px #33231c09; }
+        footer { border-top: 2px solid #b89a70 !important; }
+        button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid #795238; outline-offset: 3px; }
+        @media (max-width: 640px) { header .h-16 { height:auto; min-height:64px; flex-wrap:wrap; padding-block:10px; } header .max-w-md { min-width:100%; order:3; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -276,7 +292,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-bold text-navy-900">MICE BRIEF</span>
                 <span>•</span>
-                <span>본 서비스는 저작권 보호를 위해 각 기관의 공식 제목 및 출처 제공 내용과 원문 바로가기 링크만을 제공합니다.</span>
+                <span>본 서비스는 저작권 보호를 위해 각 기관의 공식 제목, 게시 정보 및 원문 바로가기 링크만을 제공합니다.</span>
             </div>
             <div class="text-slate-400">
                 © 2026 MICE BRIEF. Automated Daily Curation for MICE Professionals.
@@ -299,14 +315,6 @@
                 <div>
                     <div class="flex items-center gap-2 text-xs text-slate-500 mb-1.5" id="detailModalMeta"></div>
                     <h3 class="text-lg font-extrabold text-navy-900 leading-snug" id="detailModalTitle"></h3>
-                </div>
-
-                <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-4">
-                    <div class="flex items-center gap-1.5 text-xs font-extrabold text-blue-800 mb-1.5">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
-                        <span>출처 제공 내용</span>
-                    </div>
-                    <p class="text-sm text-slate-800 font-medium leading-relaxed" id="detailModalSummary"></p>
                 </div>
 
                 <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-2.5">
@@ -433,15 +441,6 @@
                             ${esc(item.title)}
                         </button>
                     </h3>
-
-                    <!-- AI 한 줄 요약 하이라이트 박스 (클릭 시 상세 브리핑 모달 오픈) -->
-                    <div onclick="openDetailModal(${item.id})" class="bg-slate-50/90 hover:bg-blue-50/50 border border-slate-200/70 rounded-xl p-3 mb-3.5 flex items-start gap-2.5 cursor-pointer transition-colors">
-                        <span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-navy-900 text-white text-[10px] font-extrabold tracking-wide">원문 발췌</span>
-                        <p class="text-xs sm:text-[13.5px] text-slate-700 leading-relaxed font-medium">
-                            ${esc(item.summary)}
-                        </p>
-                    </div>
-
                     <!-- 하단 액션 영역: 수집 출처 배지 + 상세보기 + 북마크 + 원문 바로가기 버튼 -->
                     <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                         <span class="inline-flex items-center gap-1 text-[11px] text-slate-400">
@@ -690,7 +689,6 @@
             `;
 
             document.getElementById('detailModalTitle').textContent = item.title;
-            document.getElementById('detailModalSummary').textContent = item.summary;
 
             const pointsList = document.getElementById('detailModalPoints');
             pointsList.innerHTML = (item.keyPoints || []).map(pt => `
