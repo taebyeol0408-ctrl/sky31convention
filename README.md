@@ -1,0 +1,3 @@
+# MICE BRIEF 공개 운영
+Python 설치 불필요. GitHub 계정에서 공개 저장소를 만들고 압축 내부 파일(숨김 .github 포함)을 저장소 main 브랜치에 올립니다. Settings > Pages > Source: GitHub Actions 선택. Settings > Secrets and variables > Actions > New repository secret에서 G2B, BIZINFO_SUPPORT, BIZINFO_EVENT를 각각 등록합니다. Actions > Collect and publish > Run workflow 실행. Pages에 표시된 HTTPS 주소를 공유합니다.
+5분마다 실행 요청되며 기관별 5/10/15/30분 간격을 적용합니다. GitHub 예약 작업은 지연/누락될 수 있고 공개 저장소의 장기 비활성 시 중지될 수 있습니다. 화면 새로고침은 공개 JSON만 조회합니다. 수집 강제 실행은 저장소 관리자만 Actions에서 가능합니다. 키는 공개 파일에 넣지 마세요. 외부 RSS/API 및 원문 검증은 실제 배포 후 확인해야 합니다. 원문 제목 일치 확인은 사실 자체의 독립 검증이 아닙니다. 동적 페이지나 리디렉션은 제외될 수 있습니다. API는 첫 100건만 조회합니다. 기존 자료는 실패 시 유지하며 취소 공고 자동 판별은 미지원입니다. 공개 전 기관별 이용약관 및 재배포 허용 범위를 확인하세요. 필요 시 설명 발췌를 제거하세요.
