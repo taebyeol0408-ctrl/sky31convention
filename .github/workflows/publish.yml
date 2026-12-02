@@ -7,25 +7,25 @@ on:
     branches: [main]
     paths-ignore: ['public/feed.json']
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 concurrency:
   group: mice-public
   cancel-in-progress: false
 jobs:
-  publish:
+  collect:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.artifact-name.outputs.name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: npm install --ignore-scripts
@@ -46,9 +46,51 @@ jobs:
           git config user.email 'mice-collector@users.noreply.github.com'
           git add public/feed.json
           git diff --cached --quiet || (git commit -m 'Update public feed' && git pull --rebase origin main && git push origin main)
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Validate website files
+        run: |
+          test -s public/index.html
+          test -s public/feed.json
+          node -e 'const d=require("./public/feed.json"); if(!Array.isArray(d.items)||!Array.isArray(d.sources)) process.exit(1); console.log("Total items:",d.items.length)'
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Set artifact name
+        id: artifact-name
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ steps.artifact-name.outputs.name }}
           path: public
-      - id: deployment
+          retention-days: 7
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Verify artifact is available
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: ${{ needs.collect.outputs.artifact_name }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$ARTIFACT_NAME"; then
+              echo "Artifact ready: $ARTIFACT_NAME"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact not visible to GitHub API: $ARTIFACT_NAME"
+          exit 1
+      - name: Deploy website
+        id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.collect.outputs.artifact_name }}
