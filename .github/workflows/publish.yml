@@ -29,11 +29,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --ignore-scripts
-      - run: node collect.mjs
+      - name: Collect official sources and industry news
+        run: |
+          if [ "$GOOGLE_NEWS_PUBLIC_ALLOWED" != "true" ]; then
+            echo "::warning::Google News collection is disabled. Set repository variable GOOGLE_NEWS_PUBLIC_ALLOWED=true after confirming public reuse permission."
+          fi
+          node collect.mjs
+          node --input-type=module -e 'import fs from "node:fs"; const d=JSON.parse(fs.readFileSync("public/feed.json","utf8")); const s=d.sources.find(x=>x.name==="산업 뉴스 RSS"); console.log("Industry news:",d.items.filter(x=>x.sourceType==="뉴스 RSS").length,"items"); console.log("Status:",s?.status??"disabled"); if(process.env.GOOGLE_NEWS_PUBLIC_ALLOWED==="true" && (!s || !s.ok || !s.count)) console.log("::warning::Industry news collection incomplete; inspect feed status.");'
         env:
-          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
-          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
-          NAVER_PUBLIC_ALLOWED: ${{ vars.NAVER_PUBLIC_ALLOWED }}
+          GOOGLE_NEWS_PUBLIC_ALLOWED: ${{ vars.GOOGLE_NEWS_PUBLIC_ALLOWED }}
           G2B: ${{ secrets.G2B }}
           BIZINFO_SUPPORT: ${{ secrets.BIZINFO_SUPPORT }}
           BIZINFO_EVENT: ${{ secrets.BIZINFO_EVENT }}
