@@ -1,0 +1,147 @@
+/* SKY31 Workspace | responsive refinement v3. Only presentation. */
+:root{--sky-ink:#33231c;--sky-brown:#795238;--sky-gold:#b89a70;--sky-line:#e3d7c7;--sky-ivory:#f7f3ed;--sky-font:Pretendard,system-ui,-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif}
+html{box-sizing:border-box;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:100px}
+*,*::before,*::after{box-sizing:inherit}
+body.sky-login,body.sky-portal,body.sky-construction,body.sky-mice{min-width:0;max-width:100%;font-family:var(--sky-font);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,small,span,label,a,button,td,th,li{overflow-wrap:anywhere;word-break:keep-all}
+button,input,select,textarea{font-family:inherit;max-width:100%;min-width:0}
+button,a,input,select,textarea{touch-action:manipulation}
+button{white-space:normal;line-height:1.45}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #a47a48;outline-offset:3px}
+img,video{max-width:100%;height:auto}
+/* Portal + sign-in */
+.sky-login .login-shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sky-login .brand-panel,.sky-login .login-area,.sky-login .login-card,.sky-portal .module,.sky-portal .admin-panel,.sky-portal .topbar>*{min-width:0}
+.sky-login .brand-panel>*{position:relative;z-index:1}
+.sky-login .brand-panel h1,.sky-login .login-card h2,.sky-portal h1,.sky-portal h2{line-height:1.32;letter-spacing:-.035em}
+.sky-login .login-card input{font-size:16px;min-height:48px}
+.sky-login .login-card button{min-height:46px}
+.sky-login .error:empty,.sky-login .success:empty{display:none}
+.sky-login .notice,.sky-portal .notice{line-height:1.75}
+.sky-portal .topbar .user{min-width:0;justify-content:flex-end}
+.sky-portal #user{min-width:0;overflow-wrap:anywhere}
+.sky-portal .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sky-portal .module h2{font-size:clamp(21px,2.4vw,26px);margin-top:6px}
+.sky-portal .module p{line-height:1.75}
+.sky-portal .module .enter{gap:12px}
+.sky-portal .module .enter span{flex:none}
+.sky-portal .admin-heading>div{min-width:0;flex:1 1 240px}
+.sky-portal .admin-table{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.sky-portal .admin-table table{table-layout:fixed;width:100%}
+.sky-portal .admin-table th,.sky-portal .admin-table td{white-space:normal;vertical-align:middle;line-height:1.55}
+.sky-portal .admin-table th:first-child{width:40%}.sky-portal .admin-table th:nth-child(2){width:19%}.sky-portal .admin-table th:nth-child(3){width:15%}
+.sky-portal .admin-table td:nth-child(3){text-align:center}
+.sky-portal .admin-table input[type=checkbox]{width:19px;height:19px;accent-color:var(--sky-brown);vertical-align:middle}
+.sky-portal .admin-table button{min-height:38px;white-space:normal}
+/* Construction */
+.sky-construction .shell{min-width:0;min-height:100svh}
+.sky-construction aside{min-width:0;flex:0 0 232px;height:100dvh;padding:24px 16px}
+.sky-construction aside h2{line-height:1.4;letter-spacing:-.025em}
+.sky-construction aside a,.sky-construction aside small{display:block;min-width:0;line-height:1.6}
+.sky-construction aside button{min-height:44px;white-space:normal;margin:5px 0}
+.sky-construction aside .logout{margin-top:auto}
+.sky-construction main{width:0;min-width:0;padding:clamp(20px,3vw,40px);max-width:100%}
+.sky-construction h1{font-size:clamp(23px,2.6vw,30px);line-height:1.32;margin:0}
+.sky-construction h2,.sky-construction h3{line-height:1.4;letter-spacing:-.025em}
+.sky-construction .head,.sky-construction .row{min-width:0;gap:10px}
+.sky-construction .head>*,.sky-construction .row>*,.sky-construction .panel,.sky-construction .card,.sky-construction .fields>*,.sky-construction .cards>*{min-width:0;max-width:100%}
+.sky-construction .panel,.sky-construction .card{padding:clamp(16px,2vw,24px)}
+.sky-construction .sync-status{line-height:1.65;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.sky-construction .sync-status button{font-size:12px;min-height:36px;padding:7px 12px}
+.sky-construction .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sky-construction .metric{font-size:clamp(22px,2.7vw,30px);line-height:1.35;word-break:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sky-construction .fields label{min-width:0;line-height:1.5}
+.sky-construction input:not([type=checkbox]),.sky-construction select,.sky-construction textarea{min-height:44px;width:100%;font-size:16px}
+.sky-construction .head select,.sky-construction .row select{width:auto}
+.sky-construction input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--sky-brown)}
+.sky-construction input[type=file]{max-width:100%;font-size:14px;white-space:normal}
+.sky-construction textarea{resize:vertical}
+.sky-construction button{min-height:42px}
+.sky-construction .tablewrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.sky-construction .project-table table{min-width:950px;white-space:normal}
+.sky-construction .project-table td,.sky-construction .project-table th{white-space:normal;vertical-align:middle;line-height:1.5;min-width:90px;max-width:250px}
+.sky-construction .project-table td:first-child{min-width:165px}
+.sky-construction .project-table td:nth-child(3){min-width:135px}
+.sky-construction .project-table td:last-child{min-width:155px}
+.sky-construction .project-table .row{gap:6px}
+.sky-construction .project-table button{padding:8px 11px}
+.sky-construction .calendar{min-width:700px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.sky-construction .day{min-width:0;padding:7px;min-height:100px}
+.sky-construction .event{min-height:32px;line-height:1.45;white-space:normal;padding:6px;overflow-wrap:anywhere}
+.sky-construction .calendar-hint{display:none;color:#806b59;font-size:12px;margin:0 0 10px}
+.sky-construction .overlay{padding:clamp(10px,2vw,20px);overscroll-behavior:contain}
+.sky-construction .modal{min-width:0;max-width:100%;max-height:calc(100dvh - 24px);padding:clamp(16px,3vw,28px);overflow-y:auto;overscroll-behavior:contain}
+.sky-construction .modal .head{gap:12px;align-items:flex-start}
+.sky-construction .modal .head h2{flex:1 1 150px;margin:0}
+.sky-construction .modal .head button{flex:none}
+.sky-construction .files>div{min-width:0;max-width:100%}
+.sky-construction .files img{max-width:100%;object-fit:contain;background:#f7f3ed}
+.sky-construction .files a{white-space:normal;word-break:normal;overflow-wrap:anywhere}
+/* MICE: fix percentage columns plus gap, compact controls and long headlines. */
+.sky-mice .brief-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.sky-mice .brief-feed,.sky-mice .brief-sidebar{min-width:0;width:100%;max-width:100%}
+.sky-mice .brief-category-row{display:flex;flex-wrap:wrap;align-items:center;overflow:visible}
+.sky-mice #categoryTabs,.sky-mice #subTagContainer{display:flex;flex-wrap:wrap;min-width:0;max-width:100%;overflow:visible;gap:6px}
+.sky-mice .cat-tab,.sky-mice .sub-tag{flex:0 1 auto;max-width:100%;white-space:normal;line-height:1.4;min-height:36px}
+.sky-mice .brief-filter-row{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.sky-mice .brief-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch;min-width:0;width:100%;gap:8px}
+.sky-mice .brief-selects select{min-width:0;width:100%;font-size:13px;min-height:40px;padding:8px}
+.sky-mice header .h-16{min-height:64px;height:auto;padding-block:10px;gap:12px}
+.sky-mice header .max-w-md{min-width:0}
+.sky-mice header .max-w-md input{min-height:42px;font-size:16px}
+.sky-mice header .max-w-md input::placeholder{font-size:13px}
+.sky-mice header button,.sky-mice #filterBookmarkBtn{min-height:42px}
+.sky-mice #focus>*{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere}
+.sky-mice #feedContainer,.sky-mice article,.sky-mice article>div,.sky-mice article>div>div{min-width:0;max-width:100%}
+.sky-mice article h3,.sky-mice article h3 button{white-space:normal;line-height:1.6;text-align:left;word-break:keep-all;overflow-wrap:anywhere;max-width:100%}
+.sky-mice .brief-meta,#detailModalMeta{flex-wrap:wrap;gap:5px 9px;line-height:1.55}
+.sky-mice .brief-actions>div{display:flex;flex-wrap:wrap;gap:7px;max-width:100%}
+.sky-mice .brief-actions button,.sky-mice .brief-actions a{min-height:42px;white-space:normal;line-height:1.45}
+.sky-mice .brief-actions svg,.sky-mice .brief-sidebar svg,.sky-mice #detailModal svg{flex-shrink:0}
+.sky-mice #activeFilterStatus{flex-wrap:wrap;gap:8px}
+.sky-mice .brief-sidebar>div{min-width:0;max-width:100%}
+.sky-mice .brief-sidebar>div>div:first-child{flex-wrap:wrap;gap:8px}
+.sky-mice .brief-sidebar p,.sky-mice #sourceStatus,.sky-mice #sourceStatus *{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.sky-mice #sourceStatus .flex{flex-wrap:wrap}
+.sky-mice #detailModal{padding:12px;overscroll-behavior:contain}
+.sky-mice #detailModal>div{width:100%;min-width:0;max-height:calc(100dvh - 24px);padding:clamp(16px,3vw,24px);overscroll-behavior:contain}
+.sky-mice #detailModalTitle{line-height:1.55;overflow-wrap:anywhere}
+.sky-mice #detailModal button,.sky-mice #detailModal a{min-height:44px;white-space:normal;text-align:center}
+.sky-mice #toastContainer{right:12px;left:auto;bottom:max(12px,env(safe-area-inset-bottom));width:min(420px,calc(100% - 24px));max-width:100%}
+.sky-mice footer .flex{flex-wrap:wrap;min-width:0}
+.sky-mice footer span,.sky-mice footer div{min-width:0;overflow-wrap:anywhere}
+@media(min-width:1100px){.sky-mice .brief-layout{grid-template-columns:minmax(0,2.05fr) minmax(0,1fr)}.sky-mice .brief-sidebar{position:sticky;top:90px}}
+@media(max-width:1099px){.sky-mice .brief-sidebar{position:static}.sky-construction .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sky-construction .calendar-hint{display:block}}
+@media(max-width:820px){
+ .sky-portal .portal-main{padding:36px 20px}.sky-portal .modules{gap:16px}.sky-portal .module{padding:22px;min-height:0}
+ .sky-construction .shell{display:block}.sky-construction aside{width:100%;height:auto;position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:18px;border-right:0;border-bottom:2px solid var(--sky-gold)}
+ .sky-construction aside h2,.sky-construction aside a,.sky-construction aside small{grid-column:1/-1;margin:0!important}.sky-construction aside small{margin-bottom:5px!important}
+ .sky-construction aside button{width:100%;margin:0;padding:10px;text-align:left;font-size:14px;border:1px solid #b89a7040}.sky-construction aside .logout{grid-column:1/-1;margin-top:4px;text-align:center;padding:10px;border-radius:7px}
+ .sky-construction main{width:100%;padding:20px}.sky-construction .head{align-items:flex-start}.sky-construction .head>.row{flex:1 1 100%}
+ .sky-construction .head>.row button{flex:1 1 auto}.sky-construction .head>.row select{flex:0 1 auto}
+}
+@media(max-width:740px){
+ .sky-login .login-shell{grid-template-columns:minmax(0,1fr)}.sky-login .brand-panel{min-height:0;padding:26px 22px;gap:20px}.sky-login .brand-panel h1{font-size:clamp(25px,7vw,34px);margin:10px 0}.sky-login .brand-panel p{font-size:14px;margin-bottom:0}.sky-login .brand-panel .goldline{margin:5px 0 12px}.sky-login .brand{font-size:32px}.sky-login .login-area{padding:28px 20px 20px}.sky-login .login-card h2{font-size:26px}.sky-login .login-card label{margin:15px 0}.sky-login footer{line-height:1.6}
+ .sky-portal .topbar{padding:16px 20px;gap:12px}.sky-portal .topbar .user{flex:1 1 100%;justify-content:space-between;border-top:1px solid #b89a7040;padding-top:10px}.sky-portal #user{flex:1}.sky-portal .topbar button{flex:none;min-height:42px}.sky-portal .modules{grid-template-columns:minmax(0,1fr);margin:24px 0}.sky-portal .module{min-height:0;padding:22px}.sky-portal .module-icon{margin-bottom:15px}.sky-portal .module .tags{margin-bottom:18px}.sky-portal .admin-panel{padding:16px}.sky-portal .admin-heading button{min-height:42px}
+ /* Make long record tables readable as labeled cards. */
+ .sky-portal .admin-table table,.sky-construction .project-table table{display:block;width:100%;min-width:0;table-layout:auto}
+ .sky-portal .admin-table thead,.sky-construction .project-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ .sky-portal .admin-table tbody,.sky-construction .project-table tbody{display:grid;gap:12px;min-width:0}
+ .sky-portal .admin-table tr,.sky-construction .project-table tr{display:block;border:1px solid var(--sky-line);border-radius:10px;padding:10px 12px;background:#fffcf8;min-width:0}
+ .sky-portal .admin-table td,.sky-construction .project-table td{display:grid;grid-template-columns:minmax(72px,31%) minmax(0,1fr);gap:10px;align-items:center;min-width:0!important;max-width:none!important;width:100%;padding:9px 0;text-align:left!important;white-space:normal;line-height:1.55;border-bottom:1px solid #eee5da}
+ .sky-portal .admin-table td::before,.sky-construction .project-table td::before{content:attr(data-label);font-size:12px;color:#795238;font-weight:650;overflow-wrap:anywhere}
+ .sky-portal .admin-table td:first-child,.sky-construction .project-table td:first-child{font-weight:700}.sky-portal .admin-table td:last-child,.sky-construction .project-table td:last-child{border:0}
+ .sky-portal .admin-table td:last-child{display:flex;flex-wrap:wrap;gap:6px}.sky-portal .admin-table td:last-child::before{flex:0 0 100%}.sky-portal .admin-table td:last-child:empty{display:none}
+ .sky-portal .admin-table td input{justify-self:start;margin:0}.sky-portal .admin-table button{min-height:42px;margin:0}
+ .sky-construction .fields{grid-template-columns:minmax(0,1fr)}.sky-construction .wide{grid-column:auto}.sky-construction .cards{grid-template-columns:minmax(0,1fr);gap:12px}.sky-construction .card{margin-bottom:0}.sky-construction .cards{margin-bottom:18px}.sky-construction .metric{font-size:27px}.sky-construction .project-table .row{flex-wrap:wrap}
+ .sky-construction .project-table td:last-child{grid-template-columns:minmax(0,1fr)}.sky-construction .project-table .row button{flex:1 1 70px}
+ .sky-construction .modal{border-radius:12px}.sky-construction .checks{gap:10px 14px}
+ .sky-mice header .h-16{flex-wrap:wrap}.sky-mice header .max-w-md{order:3;flex:1 1 100%;max-width:100%}.sky-mice header .h-16>div:first-child{flex:1 1 auto;min-width:0}.sky-mice header .h-16>div:last-child{flex:0 0 auto}.sky-mice header .h-16 a{gap:7px}.sky-mice header .h-16 a .font-extrabold{font-size:16px;letter-spacing:.025em}.sky-mice header .h-16 a>div:first-child{flex:none}
+ .sky-mice main{padding:18px 14px}.sky-mice .brief-layout{gap:20px}.sky-mice .brief-selects{grid-template-columns:repeat(2,minmax(0,1fr))}.sky-mice .brief-selects select:last-child{grid-column:1/-1}.sky-mice .brief-selects select{font-size:16px;min-height:44px}
+ .sky-mice .cat-tab,.sky-mice .sub-tag{min-height:40px;padding:8px 10px}.sky-mice #filterBookmarkBtn{min-height:42px}
+ .sky-mice article{padding:15px}.sky-mice article h3{font-size:16px}.sky-mice .brief-actions>span{flex:1 1 100%}.sky-mice .brief-actions>div{width:100%;justify-content:flex-start}.sky-mice .brief-actions>div>a{flex:1 1 120px;justify-content:center}.sky-mice #emptyState{padding:24px 16px}.sky-mice .brief-sidebar>div{padding:16px}.sky-mice #detailModal .pt-4{align-items:stretch}
+}
+@media(max-width:380px){.sky-portal .portal-main{padding-inline:14px}.sky-portal .module{padding:18px}.sky-construction main{padding:12px}.sky-construction .panel{padding:12px}.sky-construction aside{padding:14px}.sky-mice header .h-16{gap:6px}.sky-mice header .h-16>div:last-child{gap:4px}.sky-mice .cat-tab,.sky-mice .sub-tag{padding-inline:8px}.sky-mice .brief-selects{grid-template-columns:minmax(0,1fr)}.sky-mice .brief-selects select:last-child{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Keep native select labels visible on narrow phones. */
+@media(max-width:480px){.sky-mice .brief-selects{grid-template-columns:minmax(0,1fr)}.sky-mice .brief-selects select:last-child{grid-column:auto}}
